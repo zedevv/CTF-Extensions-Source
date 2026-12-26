@@ -8,7 +8,7 @@ I get to keep track of all the .mfx (Clickteam Extension Extension Files) I've r
 This page allows others to look at the code, download, change it and put it in their own Clickteam Fusion 2.5 installs. (Personal usage)  
 
 ## Javascript Files  
-There is a folder in the main branch called `.js`, why? These are the extensions I've managed to reverse engineer from .mfx > src > .js to work with Clickteam Fusions dedicated HTML5 Runtime exporter. All used in my other [projects](https://github.com/zezuel101/The-Desolate-Ports) and etc.  
+There is a folder in the main branch called `js`, why? These are the extensions I've managed to reverse engineer from .mfx > src > .js to work with Clickteam Fusions dedicated HTML5 Runtime exporter. All used in my other [projects](https://github.com/zezuel101/The-Desolate-Ports) and etc.  
   
 ## Maintaining notice and JS file installation
 This Repository will be constantly updated and more stuff will be added whenever I finish RE'ing an extension from Clickteam Fusion 2.5 back to source and/or JS files rewritten from the source to work with Clickteam Fusions 2.5 HTML5 Runtime exporter.  
