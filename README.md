@@ -3,8 +3,11 @@
 **A list of extensions I've decompiled back to C++ (or downloaded the src) for others to look at or use them for their own personal use.**  
 Every extension except `ultimatefullscreen` have been decompiled back to their source code, this only includes the C++ source side of stuff, no icons, pngs, or Fusion editor side of stuff.
 
-# Why?  
+## Why?  
 I get to keep track of all the .mfx (Clickteam Extension Extension Files) I've reverse engineered back to their source code that have been used in my projects (porting Clickteam games to HTML5) and etc.  
 This page allows others to look at the code, download, change it and put it in their own Clickteam Fusion 2.5 installs. (Personal usage)  
 
+## Javascript Files  
+There is a folder in the main branch called `.js`, why? These are the extensions I've managed to reverse engineer from .mfx > src > .js to work with Clickteam Fusions dedicated HTML5 Runtime exporter. All used in my other [projects](https://github.com/zezuel101/The-Desolate-Ports) and etc.  
+  
 ***NOT APPROVED BY ULTIMATEWALRUS OR CLICKTEAM***
