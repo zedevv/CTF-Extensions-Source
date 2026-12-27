@@ -1,0 +1,2 @@
+1	MF2
+2	Mouse object

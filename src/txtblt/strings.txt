@@ -1,0 +1,263 @@
+1	MF2
+2	Text Blitter
+128	Text Blitter
+129	Christopher Lightfoot
+130	Copyright © 2001-2002 Christopher Lightfoot
+131	Allows you to use bitmap fonts in any application or game, online or offline. This version has new features that give you more control.
+132	http://light.cellosoft.com/
+133	light@cellosoft.com
+5000	Change Text: %0
+5001	Change the text
+5002	Set Position %0, %1
+5003	Set the X Position
+5004	Set the Y Position
+5005	Set X Position: %0
+5006	Set Y Position: %0
+5007	Set Character width: %0
+5008	Set Character Width
+5009	Set Character Height: %0
+5010	Set Character Height
+5011	Set Character Offset: %0
+5012	Set Character Offset
+5013	Set Character Map: %0
+5014	Set Character Map
+5015	Clear Image with color: %0
+5016	Clear Image with color
+5017	Draw Pixel at (%0,%1) with Color: %3
+5018	Draw at X Position
+5019	Draw at Y Position
+5020	Draw with Color
+5021	Draw Rectangle from (%0, %1), (Size: %2, %3) with color: %4
+5022	Starting X Position
+5023	Starting Y Position
+5024	Width of Rectangle
+5025	Height of rectangle
+5026	Color
+5027	Draw Circle (Center Pos: %0, %1), (Size:%2, %3) with color: %4
+5028	Starting X Position
+5029	Starting Y Position
+5030	Width of Circle
+5031	Height of Circle
+5032	Color
+5033	Draw Line from (%0, %1) to (%2, %3) with color: %4
+5034	Starting X Position
+5035	Starting Y Position
+5036	Ending X Position
+5037	Ending Y Position
+5038	Width of line
+5039	Color
+5040	Load image: %0
+5041	Load an image
+5042	Save image: %0
+5043	Save an image
+5044	Set Image Width: %0
+5045	Set Width of the image
+5046	Set Image height: %0
+5047	Set Image Height
+5048	Set Image X Offset: %0
+5049	Set Image Drawing offset
+5050	Set Image Y Offset: %0
+5051	Set Image Drawing offset
+5052	Set Transparency On
+5053	Set Transparency Off
+5054	Toggle Transparancy
+5055	Set Vertical Text On
+5056	Set Vertical Text Off
+5057	Toggle Vertical Text
+5058	Set Text Functions On
+5059	Set Text Functions Off
+5060	Toggle transparancy
+5061	Set Debug On
+5062	Set Debug Off
+5063	Toggle Debug
+5064	Set Word Wrapping On
+5065	Set Word Wrapping Off
+5066	Toggle Word Wrapping
+5067	Load Text: %0
+5068	Filename of file to load
+5069	Save Text: %0
+5070	Filename of file to save to
+5071	Set Horizontal Alignment to: %0
+5072	Set Horizontal Alignment (0=Left,1=Center,2=Right)
+5073	Set Vertical Alignment to: %0
+5074	Set Vertical Alignment (0=Top,1=Center,2=Bottom)
+5075	Set Top Margin: %0
+5076	Set Top Margin
+5077	Set Left Margin: %0
+5078	Set Left Margin
+5079	Set Right Margin: %0
+5080	Set Right Margin
+5081	Set Bottom Margin: %0
+5082	Set Bottom Margin
+5083	Set Horizontal Scroll: %0
+5084	Set Horizontal Scroll
+5085	Set Vertical Scroll: %0
+5086	Set Vertical Scroll
+5087	Set Horizontal Character Spacing: %0
+5088	Set Horizontal Character Spacing
+5089	Set Vertical Character Spacing: %0
+5090	Set Vertical Character Spacing
+5091	Set Multiline On
+5092	Set Multiline Off
+5093	Toggle Multiline
+5094	Append String: %0
+5095	Append String
+5096	Set Anim Speed: %0
+5097	Set Anim Speed
+5098	Set Anim Type: %0
+5099	Set Anim Type
+5100	Set Anim Param %0 to %1
+5101	Which Param
+5102	Param Value
+5103	Set Tab Width
+5104	Number of characters
+5105	Load Text using Selector
+5106	Dialog Box Title
+5107	File Filter - Text (*.txt)|*.txt|All Files(*.*)|*.*
+5108	Style (See Help docs for values - Default 6144)
+5109	Default Filter
+5110	Default Path (remember to include the file extension, *.* for all)
+5111	Save Text using Selector
+5112	Dialog Box Title
+5113	File Filter - Text (*.txt)|*.txt|All Files(*.*)|*.*
+5114	Style (See Help docs for values - Default 6144)
+5115	Default Filter
+5116	Default Path (remember to include the file extension, *.* for all)
+5117	Set Transparent Color to: %0
+5118	Set Transparent Color
+5119	Replace Color %0 with %1
+5120	Old Color
+5121	New Color
+5122	New Color
+5123	New Color
+5124	Set Width: %0
+5125	Set Width
+5126	Set Height: %0
+5127	Set Height
+5128	Char: New X Destination: %0
+5129	Char: New X Destination
+5130	Char: New Y Destination: %0
+5131	Char: New Y Destination
+5132	Char: Source X: %0
+5133	Char: Source X
+5134	Char: Source Y: %0
+5135	Char: Source Y
+5136	Char: Character Width: %0
+5137	Char: Character Width
+5138	Char: Character Height: %0
+5139	Char: Character Height
+5140	Char: Character Transparency: %0
+5141	Char: Character Transparency
+5142	Char: Character: %0
+5143	Char: Character
+5144	Char: Image X Offset: %0
+5145	Char: Image X Offset
+5146	Char: Image Y Offset: %0
+5147	Char: Image Y Offset
+5148	Line: Destination X: %0
+5149	Line: Destination X
+5150	Line: Destination Y: %0
+5151	Line: Destination Y
+5152	Line: Transparency: %0
+5153	Line: Transparency
+5154	Line: Image X offset: %0
+5155	Line: Image X Offset
+5156	Line: Image Y Offset: %0
+5157	Line: Image Y Offset
+5158	Set Balloon off
+5159	Set Balloon ( x: %0, y: %1, handle: %2 other: %3 );
+5160	Set Balloon : X
+5161	Set Balloon : Y
+5162	Set Balloon : Handle
+5163	Set Balloon : Other
+5164	Set Balloon source : %0, %1
+5165	Set Balloon source x
+5166	Set Balloon source y
+5167	Set Balloon Range: Min(%0, %1), Max(%2, %3)
+5168	Set Balloon Minimum X
+5169	Set Balloon Minimum Y
+5170	Set Balloon Maximum X
+5171	Set Balloon Maximum Y
+5172	SendMessage( Message: %0, Params: %1, %2 )
+5173	Message
+5174	Parameter1
+5175	Parameter2
+6000	%o: Transparent
+6001	%o: Text Functions
+6002	%o: Word wrapped
+6003	%o: Multiline
+6004	%o: On Begin
+6005	%o: On End
+6006	%o: On Begin Line
+6007	%o: On End Line
+6008	%o: On Char
+7000	Text$(
+7001	CharWidth(
+7002	CharHeight(
+7003	CharOffset(
+7004	CharMap$(
+7005	ImageWidth(
+7006	ImageHeight(
+7007	ImageFilename(
+7008	ImagePixel(
+7009	HorzAlign(
+7010	VertAlign(
+7011	MarginTop(
+7012	MarginLeft(
+7013	MarginRight(
+7014	MarginBottom(
+7015	ScrollX(
+7016	ScrollY(
+7017	CharXSpace(
+7018	CharYSpace(
+7019	XObjPos(
+7020	YObjPos(
+7021	ObjWidth(
+7022	ObjHeight(
+7023	AsciiVal(
+7024	AsciiChar$(
+7025	Upper$(
+7026	Lower$(
+7027	Reverse$(
+7028	GetLeft$(
+7029	GetRight$(
+7030	GetMid$(
+7031	GetLen(
+7032	NumLines(
+7033	GetLine$(
+7034	ImageXOffset(
+7035	ImageYOffset(
+7036	AnimType(
+7037	AnimSpeed(
+7038	AnimParam(
+7039	GetTabWidth(
+7040	GetTextFilename$(
+7041	GetTransColor(
+7042	GetCharFMap$(
+7043	CBK_XCount(
+7044	CBK_CurLine(
+7045	CBK_LineLen(
+7046	CBK_LineCount(
+7047	CCBK_DestX(
+7048	CCBK_DestY(
+7049	CCBK_SrcX(
+7050	CCBK_SrcY(
+7051	CCBK_CharWidth(
+7052	CCBK_CharHeight(
+7053	CCBK_Trans(
+7054	CCBK_Char(
+7055	CCBK_ImgX(
+7056	CCBK_ImgY(
+7057	LCBK_DestX(
+7058	LCBK_DestY(
+7059	LCBK_Trans(
+7060	LCBK_ImgX(
+7061	LCBK_ImgY(
+7062	GetBalloonX(
+7063	GetBalloonY(
+7064	GetBalloonHandle(
+7065	GetBalloonFlags(
+7066	GetBalloonMinX(
+7067	GetBalloonMinY(
+7068	GetBalloonMaxX(
+7069	GetBalloonMaxY(
