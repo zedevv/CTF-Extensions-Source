@@ -1,4 +1,4 @@
-# Clickteam Fusion 2.5 Extensions SDK
+# Clickteam Fusion 2.5 Extensions Source
 
 **A list of extensions not listed at [clickteam-plugin](https://github.com/clickteam-plugin) that I've decompiled back to C++ (or downloaded the src) for others to look at or use them for their own personal use.**  
 Every extension except `ultimatefullscreen` and `INIPlusPlus` have been decompiled back to their source code, this only includes the C++ source side of stuff, no icons, pngs, or Fusion editor side of stuff.
