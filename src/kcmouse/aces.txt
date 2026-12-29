@@ -1,0 +1,14 @@
+Conditions (3)
+    0                                                               routine 100010c0  [type 0, type 0, MF2: type 0, type 1, type 32, comparison, type 0, type 0, Mouse object: type 0, type 2, type 32, comparison, type 0, type 0, type 0, type 0]
+    1                                                               routine 100010e0  [type 0, type 0, Mouse object: type 0, type 2, type 32, comparison, type 0, type 0, type 0, type 0, type 0, number, type 0, type 0, MF2: type 0, type 1]
+    2                                                               routine 10001100  [type 0, type 0, type 0, type 0, type 0, number, type 0, type 0, MF2: type 0, type 1, type 0, number, type 0, type 0, type 0, type 0]
+
+Actions (2)
+    0                                                               routine 10001150  [type 0, type 0, MF2: type 0, type 1, type 0, number, type 0, type 0, type 0, type 0, type 0, type 0, type 0, type 0, MF2: type 0, type 1]
+    1                                                               routine 10001180  [type 0, type 0, type 0, type 0, type 0, type 0, type 0, type 0, MF2: type 0, type 1, type 0, type 0, type 0, type 0, Mouse object: type 0, type 2]
+
+Expressions (3)
+    0                                                               routine 100011b0
+    1                                                               routine 100011d0
+    2                                                               routine 100011f0
+

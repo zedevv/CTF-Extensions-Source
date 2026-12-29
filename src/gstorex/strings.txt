@@ -1,0 +1,69 @@
+1	MF2
+2	Global Store X
+128	GStore X
+131	Store lots of integer values, strings and boolean values globally. You can also save the data to an INI or binary file.
+5000	01Set integer number %s to %s
+5001	From... (remember base)
+5002	To... (remember base)
+5003	Size
+5005	01Set bool number %s to %s
+5010	01Set string number %s to %s
+5015	01Add integer %s with %s
+5020	Set bools from %0 to %1 to %2
+5025	01Add string %s with %s
+5030	01Sub integer %s with %s
+5035	00Clear array of bools
+5040	Set integers from %0 to %1 to %2
+5045	Set strings from %0 to %1 to %2
+5050	00Clear array of integers
+5055	01Resize array of integers to %s
+5060	01Expand array of integers to %s
+5065	00Clear array of strings
+5070	01Resize array of strings to %s
+5075	01Expand array of strings to %s
+5080	01Resize array of bools to %s
+5085	01Expand array of bools to %s
+5090	01Save values to %s, group %s (ini)
+5091	Select groupname
+5092	All files
+5095	01Save strings to %s, group %s (ini)
+5100	01Save bools to %s, group %s (ini)
+5105	01Save all to %s, group %s (ini)
+5110	01Load values from %s, group %s (ini)
+5115	01Load strings from %s, group %s (ini)
+5120	01Load bools from %s, group %s (ini)
+5125	01Load all from %s, group %s (ini)
+5130	01Save values to %s (binary)
+5135	01Save strings to %s (binary)
+5140	01Save bools to %s (binary)
+5145	01Save all to %s (binary)
+5150	01Load values from %s (binary)
+5155	01Load strings from %s (binary)
+5160	01Load bools from %s (binary)
+5165	01Load all from %s (binary)
+5170	01Set short number %s to %s
+5175	01Add short %s with %s
+5180	01Sub short %s with %s
+5185	Set shorts from %0 to %1 to %2
+5190	00Clear array of shorts
+5195	01Resize array of shorts to %s
+5200	01Expand array of shorts to %s
+5205	01Save shorts to %s, group %s (ini)
+5210	01Load shorts from %s, group %s (ini)
+6000	11%s: Integer number %s %s
+6001	(remember base)
+6002	Compare with...
+6005	11%s: Bool number %s %s
+6010	11%s: Short number %s %s
+7000	GetInt(
+7005	GetBool(
+7010	GetString$(
+7015	GetValueSize(
+7020	GetStringSize(
+7025	GetValueBase(
+7030	GetStringBase(
+7035	GetBoolSize(
+7040	GetBoolBase(
+7045	GetShort(
+7050	GetShortSize(
+7055	GetShortBase(
