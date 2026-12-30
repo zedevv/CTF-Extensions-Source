@@ -1,16 +1,7 @@
-/*
- * Global Store X (gstorex.mfx) for the Clickteam Fusion 2.5 HTML5 runtime.
- * Reimplemented from the behaviour of the Windows extension.
- *
- * Install: <Fusion folder>\Data\Runtime\Html5\gstorex.js
- * The file name must match the .mfx name, including capital letters.
- */
-
 var CRungstorexCP1252 =
     "\u20AC\u0081\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\u008D\u017D\u008F" +
     "\u0090\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\u009D\u017E\u0178";
 
-/* Text to single bytes (Windows-1252), stored as one character per byte. */
 function CRungstorexEncode(s)
 {
     return s.replace(/[\u0080-\uFFFF]/g, function (c)
@@ -44,18 +35,16 @@ function CRungstorexUnpack(data, pos, bytes)
     return value;
 }
 
-/* One of the four stores: integers, bools, shorts or strings. */
-/** @constructor */
 function CRungstorexBank(blank, cast, width, version, countKey, suffix)
 {
     this.v = [];
-    this.base = 0;            /* 0-based or 1-based, from the object's properties */
+    this.base = 0;
     this.blank = blank;
     this.cast = cast;
-    this.width = width;       /* bytes per value in binary files, 0 = zero-terminated string */
-    this.version = version;   /* binary file type number when saved on its own */
-    this.countKey = countKey; /* INI key holding the size */
-    this.suffix = suffix;     /* INI section suffix used by "save/load all" */
+    this.width = width;
+    this.version = version;
+    this.countKey = countKey;
+    this.suffix = suffix;
 }
 
 CRungstorexBank.prototype =
@@ -70,7 +59,6 @@ CRungstorexBank.prototype =
         var i = this.slot(index);
         return i < 0 ? this.blank : this.v[i];
     },
-    /* Writes outside the array are ignored, as on Windows. */
     set: function (index, value)
     {
         var i = this.slot(index);
@@ -98,7 +86,6 @@ CRungstorexBank.prototype =
     {
         for (var i = 0; i < this.v.length; i++) this.v[i] = this.blank;
     },
-    /* "Expand" keeps the contents (and can also shrink). */
     expand: function (size)
     {
         size = size | 0;
@@ -107,7 +94,6 @@ CRungstorexBank.prototype =
         this.v.length = size;
         for (var i = old; i < size; i++) this.v[i] = this.blank;
     },
-    /* "Resize" also wipes the contents. */
     resize: function (size)
     {
         if ((size | 0) < 0) return;
@@ -154,7 +140,6 @@ CRungstorexBank.prototype =
     }
 };
 
-/* The store is global: every Global Store X object shares it until the page closes. */
 var CRungstorexStore =
 {
     ready: false,
@@ -163,13 +148,6 @@ var CRungstorexStore =
     shorts: new CRungstorexBank(0, function (x) { return (x << 16) >> 16; }, 2, 4, "NoOfShorts", "Shorts"),
     strs: new CRungstorexBank("", function (x) { return String(x); }, 0, 1, "NoOfStrings", "Strings")
 };
-
-/*
- * "Files" live in the browser's localStorage. If there is no saved copy, a file of the
- * same name next to index.html is used, so data shipped with a game still loads.
- * These are plain functions on purpose: the Final Project compressor breaks "this"
- * inside grouped helper objects.
- */
 var CRungstorexCache = {};
 
 function CRungstorexName(path)
@@ -195,7 +173,6 @@ function CRungstorexRead(rh, path)
     catch (e) { }
     var name = CRungstorexName(path);
     if (name === "") return null;
-    /* Remember the answer, so the server is asked only once per file. */
     var data = null;
     try
     {
@@ -235,7 +212,6 @@ function CRungstorexParseIni(text)
         if (line.charAt(0) === "[" && line.indexOf("]") > 0)
         {
             var name = line.substring(1, line.lastIndexOf("]")).toLowerCase();
-            /* Windows only reads the first section of a given name. */
             if (name in ini) keys = null;
             else keys = ini[name] = Object.create(null);
             continue;
@@ -253,8 +229,6 @@ function CRungstorexParseIni(text)
     }
     return ini;
 }
-
-/* bank = one store, or null for "save all". */
 function CRungstorexSaveBinary(rh, path, bank)
 {
     var s = CRungstorexStore;
@@ -263,8 +237,6 @@ function CRungstorexSaveBinary(rh, path, bank)
         : CRungstorexPack(3, 2) + s.ints.toBinary() + s.bools.toBinary() + s.shorts.toBinary() + s.strs.toBinary();
     CRungstorexWrite(rh, path, data);
 }
-
-/* A single store can be loaded from its own file type or out of a "save all" file. */
 function CRungstorexLoadBinary(rh, path, bank)
 {
     var s = CRungstorexStore;
@@ -307,8 +279,6 @@ function CRungstorexLoadBinary(rh, path, bank)
         if (bank === target) return;
     }
 }
-
-/* Saving replaces the whole file, as on Windows. */
 function CRungstorexSaveIni(rh, path, group, bank)
 {
     var s = CRungstorexStore;
@@ -339,11 +309,6 @@ function CRungstorexLoadIni(rh, path, group, bank)
 function CRungstorex()
 {
 }
-
-/*
- * Methods are assigned one by one instead of through CServices.extend, because that
- * helper takes different arguments in different Clickteam runtimes.
- */
 CRungstorex.prototype = new CRunExtension();
 
 CRungstorex.prototype.getNumberOfConditions = function ()
@@ -354,7 +319,6 @@ CRungstorex.prototype.getNumberOfConditions = function ()
 CRungstorex.prototype.createRunObject = function (file, cob, version)
 {
     var s = CRungstorexStore;
-    /* Only the first object created sets up the sizes, as on Windows. */
     if (s.ready) return false;
     s.ready = true;
     file.skipBytes(8);
@@ -442,7 +406,6 @@ CRungstorex.prototype.action = function (num, act)
         case 39: s.shorts.resize(n(0)); break;
         case 40: s.shorts.expand(n(0)); break;
 
-        /* The Windows "shorts (ini)" actions have no group parameter and do not work there. */
         case 41:
         case 42: console.log("gstorex: shorts INI actions are not supported"); break;
 
