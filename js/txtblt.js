@@ -1,11 +1,9 @@
-/* Text Blitter (txtblt.mfx) for the Fusion 2.5 HTML5 runtime.
- * Not ported: vertical text, "\" text functions, scroll animation, balloons, callbacks, drawing on the image. */
 function CRuntxtblt() {}
 CRuntxtblt.prototype = new CRunExtension();
 CRuntxtblt.prototype.getNumberOfConditions = function () { return 9; };
 
 CRuntxtblt.prototype.createRunObject = function (file, cob, version) {
-    var at = 20;                                        /* offsets below are as in the .mfx */
+    var at = 20;
     function byte(o) { file.skipBytes(o - at); at = o + 1; return file.readAByte(); }
     function word(o) { return byte(o) | byte(o + 1) << 8; }
     function int(o) { return word(o) | word(o + 2) << 16; }
@@ -26,8 +24,6 @@ CRuntxtblt.prototype.createRunObject = function (file, cob, version) {
     this.ho.loadImageList([this.image]);
     return false;
 };
-
-/* Splits the text into lines the way the Windows extension does. */
 CRuntxtblt.prototype.lines = function () {
     var t = this.text, adv = this.cw + this.sx, max = adv > 0 ? Math.floor((this.w - this.left - this.right) / adv) : 0;
     var wrap = this.flags & 0x20, multi = this.flags & 0x40, out = [], line = "", i = 0, j, c;
@@ -84,7 +80,7 @@ CRuntxtblt.prototype.displayRunObject = function (renderer, xDraw, yDraw) {
 };
 
 CRuntxtblt.prototype.condition = function (num, cnd) {
-    var bit = [1, 2, 0x20, 0x40][num];                  /* transparent, functions, wrap, multiline */
+    var bit = [1, 2, 0x20, 0x40][num];
     return !!(this.flags & bit);
 };
 
