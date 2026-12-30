@@ -1,12 +1,3 @@
-/*
- * Ultimate Fullscreen (ultimatefullscreen.mfx) for the Clickteam Fusion 2.5 HTML5 runtime.
- * Reimplemented from the behaviour of the Windows extension.
- * "The screen" is the browser window; "fullscreen" also asks the browser for real fullscreen.
- *
- * Install: <Fusion folder>\Data\Runtime\Html5\ultimatefullscreen.js
- */
-
-/* Global, as in the DLL: survives frame changes and is shared by every copy. */
 var CRunultimatefullscreenState = {
     app: null, resize: null, full: false, applyWindowed: false, listen: true,
     type: 0, scale: 1, manual: [0, 0, 0, 0], browserFull: false, pending: false
@@ -18,7 +9,6 @@ function CRunultimatefullscreenBrowserFull()
         (window.innerWidth >= screen.width && window.innerHeight >= screen.height);
 }
 
-/* [x, y, width, height] of the game for the current settings. */
 function CRunultimatefullscreenRect()
 {
     var s = CRunultimatefullscreenState;
@@ -33,13 +23,12 @@ function CRunultimatefullscreenRect()
         var n = Math.max(1, Math.floor(wider ? sh / gh : sw / gw));
         w = gw * n; h = gh * n;
     }
-    else if (s.type === 3) { w = sw; h = sw * gh / gw; }     /* match width (vert-) */
-    else if (s.type === 4) { h = sh; w = sh * gw / gh; }     /* match height (hor+) */
+    else if (s.type === 3) { w = sw; h = sw * gh / gw; }
+    else if (s.type === 4) { h = sh; w = sh * gw / gh; }
 
     if (s.type >= 0 && s.type <= 4) r = [(sw - w) / 2, (sh - h) / 2, w, h];
     else r = s.manual.slice();
 
-    /* Game scale grows or shrinks the rectangle about the screen centre. */
     return [(r[0] - sw / 2) * s.scale + sw / 2, (r[1] - sh / 2) * s.scale + sh / 2,
             r[2] * s.scale, r[3] * s.scale].map(Math.round);
 }
@@ -52,7 +41,7 @@ function CRunultimatefullscreenLayout()
     if (!s.full && !s.applyWindowed)
     {
         canvas.style.position = canvas.style.left = canvas.style.top = "";
-        app.scaleX = 0;                  /* make the runtime re-apply its own size */
+        app.scaleX = 0;
         s.resize.call(app);
         return;
     }
@@ -60,7 +49,7 @@ function CRunultimatefullscreenLayout()
     if (r[2] <= 0 || r[3] <= 0) return;
     canvas.width = r[2];
     canvas.height = r[3];
-    app.scaleX = r[2] / app.gaCxWin;     /* the runtime uses these to map clicks */
+    app.scaleX = r[2] / app.gaCxWin;
     app.scaleY = r[3] / app.gaCyWin;
     app.context.setScale(app.scaleX, app.scaleY);
     canvas.style.position = "fixed";
@@ -70,8 +59,6 @@ function CRunultimatefullscreenLayout()
     document.body.style.background = "#000";
     if (app.run && app.run.rhObjectList) app.run.autoResize();
 }
-
-/* Browsers only allow fullscreen after a click or key press, so retry on the next one. */
 function CRunultimatefullscreenRequest()
 {
     var s = CRunultimatefullscreenState;
@@ -112,8 +99,8 @@ function CRunultimatefullscreenSet(ext, full)
         if (leave && (document.fullscreenElement || document.webkitFullscreenElement)) leave.call(document);
     }
     CRunultimatefullscreenLayout();
-    ext.ho.generateEvent(full ? 2 : 3, 0);   /* On fullscreen / On windowed */
-    ext.ho.generateEvent(4, 0);              /* On change window mode */
+    ext.ho.generateEvent(full ? 2 : 3, 0);
+    ext.ho.generateEvent(4, 0);
 }
 
 function CRunultimatefullscreen()
@@ -136,7 +123,7 @@ CRunultimatefullscreen.prototype.createRunObject = function (file, cob, version)
     {
         s.app = app;
         s.resize = app.resizeCanvas;
-        app.resizeCanvas = CRunultimatefullscreenLayout;   /* window resizes come here */
+        app.resizeCanvas = CRunultimatefullscreenLayout;
         s.full = s.browserFull = CRunultimatefullscreenBrowserFull();
         s.manual = [Math.round((window.innerWidth - app.gaCxWin) / 2),
                     Math.round((window.innerHeight - app.gaCyWin) / 2), app.gaCxWin, app.gaCyWin];
@@ -150,12 +137,12 @@ CRunultimatefullscreen.prototype.handleRunObject = function ()
 {
     var s = CRunultimatefullscreenState;
     var now = CRunultimatefullscreenBrowserFull();
-    if (now !== s.browserFull)           /* the player pressed Esc or F11 */
+    if (now !== s.browserFull)
     {
         s.browserFull = now;
         if (s.listen) CRunultimatefullscreenSet(this, now);
     }
-    return 0;                            /* call again next loop */
+    return 0;
 };
 
 CRunultimatefullscreen.prototype.condition = function (num, cnd)
@@ -163,7 +150,7 @@ CRunultimatefullscreen.prototype.condition = function (num, cnd)
     var s = CRunultimatefullscreenState;
     if (num === 0) return s.full;
     if (num === 1) return !s.full;
-    return true;                         /* triggered conditions */
+    return true;
 };
 
 CRunultimatefullscreen.prototype.action = function (num, act)
