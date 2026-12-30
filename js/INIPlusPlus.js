@@ -1,5 +1,3 @@
-/* INI++ v1.5 (INIPlusPlus.mfx, a renamed INI++15.mfx) for the Fusion 2.5 HTML5 runtime. Core calls only.
- * Data is kept in localStorage and saved after every change. No encryption, dialogs or CSV. */
 var CRunINIFiles = {};
 var CRunINIArity = [2,2,1,1,1,1,1,0,3,3,2,2,1,2,2,2,0,1,0,0,1,1,1,1,2,0,1,2,1,1,2,2,2,2,2,1,0,4,0,0,0];
 var CRunINIText = [1,4,6,9,12,13,14,20,21,23,24,25,26,27,28,29,31,32,34,35,37,38,39,40];
@@ -9,7 +7,7 @@ CRunINIPlusPlus.prototype = new CRunExtension();
 CRunINIPlusPlus.prototype.getNumberOfConditions = function () { return 20; };
 CRunINIPlusPlus.prototype.createRunObject = function (file, cob, version) {
     var c;
-    file.skipBytes(2);                                  /* settings +0x16: file name */
+    file.skipBytes(2);
     while ((c = file.readAByte())) this.name += String.fromCharCode(c);
     this.key = "fusion-ini++:" + this.name.toLowerCase();
     if (!CRunINIFiles[this.key]) {
@@ -99,4 +97,4 @@ CRunINIPlusPlus.prototype.expression = function (num) {
     console.warn("INI++: expression " + num + " is not ported");
     return CRunINIText.indexOf(num) >= 0 ? "" : 0;
 };
-var CRunINI__15 = CRunINIPlusPlus;   /* keeps an older patch_runtime.py harmless */
+var CRunINI__15 = CRunINIPlusPlus;
