@@ -1,3 +1,0 @@
-## Some knacks of INIPlusPlus  
-To make it run with the HTML5 Runtime, you must go to `Clickteam Fusion 2.5/Extensions` and then copy `INI++15.mfx`, paste it again in the same folder but rename it to `INIPlusPlus`.  
-There will be an error saying some expressions might not go through but as long as you have the js file in the `Html5` folder you should be okay. (And if the webpage doesn't load try and use `patch_runtime.py` or fix it yourself since the py script only fixes a bit)
